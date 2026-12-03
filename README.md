@@ -67,7 +67,8 @@ Joignez le fichier **[SKILL.md](https://raw.githubusercontent.com/support-agom/a
 
 L'IA vous rendra le projet complet, la liste des variables d'environnement à créer, la base de données à
 utiliser (MySQL, PostgreSQL ou Supabase, hébergées par Agom) et la façon de la préparer, et les étapes de mise en
-ligne sur [agom.app](https://agom.app).
+ligne sur [agom.app](https://agom.app) (ou sur l'adresse de votre instance dédiée,
+`https://control-<client>.agom.app`).
 
 ## Mise à jour
 
@@ -80,6 +81,7 @@ cp -r agom-apps ~/.claude/skills/
 
 ## Assistance
 
-Un déploiement échoue ? Les logs du déploiement, dans votre tableau de bord [agom.app](https://agom.app),
+Un déploiement échoue ? Les logs du déploiement, dans votre tableau de bord ([agom.app](https://agom.app) ou votre
+instance dédiée),
 indiquent l'étape en cause. Copiez-les dans votre conversation avec l'IA : le skill contient un tableau de
 diagnostic des erreurs courantes.

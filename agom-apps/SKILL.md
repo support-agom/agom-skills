@@ -36,7 +36,8 @@ variables d'environnement qu'il saisira dans son tableau de bord AgomApps.
 
 ## 1. Fonctionnement d'AgomApps
 
-1. **Source** : depuis son tableau de bord (https://agom.app), le client relie un dépôt **GitHub ou GitLab** (privé
+1. **Source** : depuis son tableau de bord (https://agom.app, ou l'adresse de son instance dédiée, ex.
+   `https://control-<client>.agom.app`), le client relie un dépôt **GitHub ou GitLab** (privé
    possible) et choisit une branche, **ou** envoie le projet en **archive zip**. Chaque nouveau commit (ou zip) peut
    donner un nouveau déploiement.
 2. **Build** : AgomApps récupère le code (dernier commit, sans historique ni sous-modules ; ou contenu du zip) et
@@ -282,7 +283,7 @@ php:                             # runtime PHP seulement
   document_root: public
 resources:
   cpu: 1                         # défaut 1
-  memory: 512M                   # défaut 512M ; ex. 256M, 1G
+  memory: 512M                   # défaut 512M ; ex. 256M, 1G, 1.5G
 workers:                         # programmes de fond, 10 au plus (§6)
   - name: mails                  # minuscules, chiffres, tirets, 20 caractères au plus
     command: node worker.js
@@ -295,6 +296,8 @@ Règles :
 - une ligne commentée (`#`) est ignorée ; un fichier sans aucune option active équivaut à l'absence de fichier ;
 - `build.command` seule (sans `build.install`) remplace l'installation par défaut et doit installer les dépendances ;
 - chemins (`healthcheck`, `screenshot`) : commencent par `/` ;
+- mémoire : nombre suivi de `M` ou `G`, décimale avec un point (`1.5G`, jamais `1,5G`) ;
+- CPU et mémoire ne peuvent pas dépasser l'offre du client : au-delà, le build échoue avec le plafond en cause ;
 - les réglages saisis par le client dans son tableau de bord **l'emportent** sur ce fichier, champ par champ ;
 - jamais de secret dans ce fichier.
 
@@ -384,6 +387,7 @@ Les logs du déploiement, dans le tableau de bord, affichent chaque étape (inst
 | `health check en échec … Connection refused` | N'écoute pas sur `0.0.0.0:$PORT` | Corriger l'adresse ou le port |
 | `health check en échec … HTTP 404 / 500` | Route de santé absente ou en erreur | Route `/health` simple |
 | Health check qui expire | Démarrage > 60 s | Préparer au build ce qui peut l'être |
+| `resources.cpu` / `resources.memory dépasse le plafond` | Ressources au-delà de l'offre du client | Baisser la valeur dans `agomapps.yaml` (ou demander une offre supérieure) |
 | `commande de lancement requise` | Ni Dockerfile, ni `web.command` (hors PHP) | Renseigner `web.command` |
 | `image refusée : labels réservés / VOLUME / trop lourde` | Dockerfile (§7) | Retirer le label ou le `VOLUME`, alléger l'image |
 | Redirections vers `http://` ou vers une adresse interne | En-têtes de proxy ignorés | Faire confiance à `X-Forwarded-*` |
@@ -404,7 +408,8 @@ Avant de rendre le projet, vérifie :
 
 Puis termine ta réponse par une section **« Mise en ligne sur AgomApps »** contenant :
 
-1. **Déploiement** : se connecter à https://agom.app, créer un projet, relier le dépôt GitHub/GitLab **ou** envoyer
+1. **Déploiement** : se connecter à son tableau de bord (https://agom.app, ou l'adresse de son instance dédiée),
+   créer un projet, relier le dépôt GitHub/GitLab **ou** envoyer
    le zip. Pour un zip : contenu à la racine (ou dans un seul dossier), **sans** `node_modules`, `vendor`, `.venv`,
    `__pycache__`, `bin/`, `obj/` ni `.git` ; 50 Mo au plus, 300 Mo décompressé, 20 000 fichiers, aucun lien
    symbolique. Exemple : `zip -r app.zip . -x 'node_modules/*' '.git/*' 'vendor/*'`.
@@ -414,4 +419,3 @@ Puis termine ta réponse par une section **« Mise en ligne sur AgomApps »** co
    la connexion, et comment créer le schéma (migrations lancées au démarrage, ou script SQL fourni).
 4. Ce qui **ne sera pas conservé** entre deux déploiements, s'il y en a (ex. fichiers dans `/tmp`).
 5. La commande de **test local** (§8), si utile.
-
