@@ -20,17 +20,17 @@ Dockerfile.
 ## Contenu du dépôt
 
 ```
-skills/
-└── agom-apps/
-    └── SKILL.md     ← les instructions pour l'IA
+agom-apps/
+└── SKILL.md     ← les instructions pour l'IA
 ```
 
 ## Installation selon votre outil
 
 ### Claude (claude.ai, application de bureau ou mobile)
 
-1. Téléchargez **[agom-apps.zip](https://github.com/support-agom/agom-skills/releases/latest/download/agom-apps.zip)**.
-2. Dans Claude, ouvrez les **paramètres**, section **Skills**, puis importez le fichier zip (sans le décompresser).
+1. Récupérez le dossier `agom-apps/` de ce dépôt et compressez-le en fichier zip (le zip doit contenir le dossier
+   `agom-apps` avec son `SKILL.md`).
+2. Dans Claude, ouvrez les **paramètres**, section **Skills**, puis importez ce fichier zip.
 3. Vérifiez que le skill `agom-apps` est activé.
 
 Claude l'utilisera ensuite automatiquement dès que vous lui demanderez une application pour AgomApps.
@@ -42,21 +42,21 @@ Pour tous vos projets :
 ```sh
 git clone https://github.com/support-agom/agom-skills.git
 mkdir -p ~/.claude/skills
-cp -r agom-skills/skills/agom-apps ~/.claude/skills/
+cp -r agom-skills/agom-apps ~/.claude/skills/
 ```
 
 Pour un seul projet, copiez plutôt le dossier dans `.claude/skills/` à la racine du projet.
 
 ### Autres agents de code (Cursor, Codex, Gemini CLI, Copilot…)
 
-Copiez le dossier `skills/agom-apps/` dans le dossier de skills de votre outil s'il en gère un. Sinon, placez
+Copiez le dossier `agom-apps/` dans le dossier de skills de votre outil s'il en gère un. Sinon, placez
 `SKILL.md` dans votre projet et demandez à l'agent de le lire avant de commencer :
 
 > Lis `SKILL.md` et applique ses instructions pour ce projet.
 
 ### ChatGPT, Gemini ou tout autre chat
 
-Joignez le fichier **[SKILL.md](https://raw.githubusercontent.com/support-agom/agom-skills/main/skills/agom-apps/SKILL.md)**
+Joignez le fichier **[SKILL.md](https://raw.githubusercontent.com/support-agom/agom-skills/main/agom-apps/SKILL.md)**
 à votre conversation (clic droit sur le lien, « Enregistrer sous… »), puis décrivez votre projet.
 
 ## Exemple de demande
@@ -71,11 +71,11 @@ ligne sur [agom.app](https://agom.app).
 
 ## Mise à jour
 
-Le skill évolue avec la plateforme. Téléchargez à nouveau le zip ou le fichier, ou, si vous avez cloné le dépôt :
+Le skill évolue avec la plateforme. Récupérez à nouveau le fichier `SKILL.md`, ou, si vous avez cloné le dépôt :
 
 ```sh
 cd agom-skills && git pull
-cp -r skills/agom-apps ~/.claude/skills/
+cp -r agom-apps ~/.claude/skills/
 ```
 
 ## Assistance
